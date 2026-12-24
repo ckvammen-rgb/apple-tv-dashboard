@@ -1,1 +1,132 @@
 
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Min Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 30px;
+  background: #080e17;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+h1 { font-size: 34px; margin: 0; }
+#clock { font-size: 32px; }
+#date { color: #aab6c5; text-align: right; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: #172230;
+  border: 1px solid #293849;
+  border-radius: 18px;
+  padding: 24px;
+  min-height: 155px;
+}
+.card h2 { margin: 0 0 20px; font-size: 21px; }
+.value { font-size: 27px; font-weight: bold; }
+.muted { color: #9cabbc; margin-top: 10px; }
+.green { color: #55dc91; }
+footer {
+  margin-top: 25px;
+  color: #8291a3;
+  text-align: center;
+}
+@media(max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  header { gap: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Hej!</h1>
+    <p class="muted">Välkommen till ditt hem</p>
+  </div>
+  <div>
+    <div id="clock"></div>
+    <div id="date"></div>
+  </div>
+</header>
+
+<div class="grid">
+
+  <section class="card">
+    <h2>Smart hem</h2>
+    <div class="value green">Hemkontroll</div>
+    <p class="muted">Home Assistant – kommer snart</p>
+  </section>
+
+  <section class="card">
+    <h2>Kalender</h2>
+    <div class="value">Aktiviteter</div>
+    <p class="muted">Apple Kalender – kommer snart</p>
+  </section>
+
+  <section class="card">
+    <h2>Väder</h2>
+    <div class="value">Väderdata</div>
+    <p class="muted">Motala – anslutning kommer</p>
+  </section>
+
+  <section class="card">
+    <h2>Tesla Model Y</h2>
+    <div class="value">Bilstatus</div>
+    <p class="muted">Tesla – integration kommer</p>
+  </section>
+
+  <section class="card">
+    <h2>Träning</h2>
+    <div class="value">Löpning</div>
+    <p class="muted">Suunto – integration kommer</p>
+  </section>
+
+  <section class="card">
+    <h2>Torn City</h2>
+    <div class="value green">Music Store</div>
+    <p class="muted">Personal och ekonomi – kommer snart</p>
+  </section>
+
+</div>
+
+<footer>
+  MIN PERSONLIGA DASHBOARD
+</footer>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("sv-SE", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("sv-SE", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
+
